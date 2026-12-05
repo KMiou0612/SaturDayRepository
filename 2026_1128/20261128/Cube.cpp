@@ -10,9 +10,15 @@ Cube::Cube(VECTOR position, float size, unsigned int color)
 
 void Cube::Move(float x, float y, float z)
 {
-	position.x += x;
+	/*position.x += x;
 	position.y += y;
-	position.z += z;
+	position.z += z;*/
+
+	//移動行列を作成
+	MATRIX moveMatorix = MGetTranslate(VGet(x, y, z));
+
+	//現在の座標に移動行列を適用
+	position = VTransform(position, moveMatorix);
 }
 
 void Cube::Draw() const
